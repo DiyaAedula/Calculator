@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Calculator</title>
+        <style>
+            body{
+                font-family:Georgia, 'Times New Roman', Times, serif;
+                background:linear-gradient(to right, #36D394, #31D84D);
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                height:100dvh;
+                /* vh viewport height
+1vh = 1% of the viewport height (the visible height of the browser window).
+So, 100vh = full height of the screen. 
+vh	
+Viewport height	
+50vh	50% of screen height
+vw
+Viewport width
+50vw
+50% of screen width
+dvh
+Dynamic viewport height
+100dvh
+Adjusts to mobile browser chrome
+svh
+Small viewport height
+Height excluding browser bars
+lvh
+Large viewport height
+Height including browser bars*/
+             margin:0;   
+            }
+            .calculator{
+                background-color:rgb(224, 255, 214);
+                border-radius:20px;
+                box-shadow:0 0 25px rgba(0,0,0,0.4);
+                padding:20px;
+                width:300px;
+            }
+            .display{
+                background-color:#222;
+                color:white;
+                border-radius:10px;
+                font-size:2.5rem;
+                padding:15px;
+                margin-bottom:20px;
+                min-height:50px;
+                text-align:right;
+                overflow-x:auto;
+                white-space:nowrap;
+                scrollbar-width:none;
+            }
+            .display::-webkit-scrollbar{
+                display:none;
+                /* :: → pseudo-element (something that behaves like an element)
+: → pseudo-class (a special state of an element */
+            }
+            .buttons{
+                display:grid;
+                grid-template-columns:repeat(4 , 1fr);
+                gap:10px;
+            }
+            button{
+                font-size: 1.5rem;
+                padding:15px;
+                border:none;
+                border-radius: 10px;
+                background-color:antiquewhite;
+                color:black;
+                transition:0.2 ease-in-out;   
+                /* ease-out
+Starts fast, then slows down
+ease-in-out
+Slow at both start and end
+Common Timing Functions */
+            }
+            button:hover{
+                background-color:rgb(255, 233, 205);
+                transform:scale(1.05);
+            }
+            .operator{
+                background-color:rgb(185, 255, 179);
+            }
+            .operator:hover{
+                background-color:rgb(146, 255, 136);
+            }
+            .calculate{
+                grid-column:span 2;
+                background-color:aquamarine
+            }
+            .calculate:hover{
+                background-color:rgb(81, 255, 197);
+            }
+            .clear{
+                background-color:aquamarine;
+            }
+            .clear:hover{
+                background-color:rgb(81, 255, 197);
+            }
+            .backspace{
+                background-color:aquamarine;
+            }
+            .backspace:hover{
+                background-color:rgb(81, 255, 197);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="calculator">
+            <div class="display" id="display">0</div>
+            <div class="buttons">
+                <!-- row 1 -->
+                 <button onclick="press('1')">1</button>
+                 <button onclick="press('2')">2</button>
+                 <button onclick="press('3')">3</button>
+                 <button class="operator" onclick="press('+')">+</button>
+                 <!-- row 2 -->
+                <button onclick="press('4')">4</button>
+                <button onclick="press('5')">5</button>
+                <button onclick="press('6')">6</button>
+                <button class="operator" onclick="press('-')">-</button>
+                <!-- row 3 -->
+                 <button onclick="press('7')">7</button>
+                 <button onclick="press('8')">8</button>
+                 <button onclick="press('9')">9</button>
+                 <button class="operator" onclick="press('*')">x</button>
+                 <!-- row 4 -->
+                <button onclick="press('0')">0</button>
+                <button onclick="press('.')">.</button>
+                <button class="operator" onclick="press('/')">÷</button>
+                <button class="operator" onclick="press('%')">%</button>
+                <!-- row 5 -->
+                <button class="backspace" onclick="backspace()">←</button>
+                <button class="clear" onclick="cleardisplay()">clear</button>
+                <button class="calculate" onclick="calculate()">=</button>
+            </div>
+        </div>
+        <script>
+            let display=document.getElementById("display");
+            function press(value){
+                // if (condition){run the code}
+                if(display.innerText==="0"||display.innerText==="Error"){
+                    display.innerText=value;
+                }else{
+                    display.innerText+=value;
+                }
+                display.scrollLeft=display.scrollWidth;
+            }
+            function cleardisplay(){
+                display.innerText="0";
+            }
+            function calculate(){
+                try{
+                    display.innerText=eval(display.innerText);
+                }
+                catch{
+                    display.innerText="Error";
+                }
+            }
+            function backspace(){
+                let current=display.innerText;
+                if(current.length>1 && current !== "Error"){
+                    display.innerText=current.slice(0,-1);
+                }else{
+                    display.innerText="0";
+                }
+            }
+        </script>
+    </body>
+</html>
+<!-- operators:
+ 1. Arithmetic Operators (math)-->
+ <!-- addition 10+5 -->
+  <!-- subtraction 10-5 -->
+   <!-- multiplication 10 * 5 -->
+    <!-- division 10/5 -->
+     <!-- modulus 10%5=0 -->
+      <!-- exponent 2**3 -->
+       <!-- incrament ++ -->
+        <!-- dicrament -- -->
+<!-- Assign operators -->
+ <!-- = x=5-->
+  <!-- add an assign x+=5 -->
+   <!-- subtract and assign x-=2 -->
+    <!-- multiply and assign x*=2 -->
+     <!-- divide and assign x/=2 -->
+      <!-- modulus x%=4 -->
+<!-- Comparing operators -->
+ <!-- == 5 equal to 5=="5" -->
+  <!-- === 5==="5" -->
+   <!-- !=not equal 5!=4 -->
+    <!-- !==strictly not equal  -->
+     <!-- >greater than 5>4 -->
+      <!-- <less than 5<4 -->
+       <!-- >=greater than equal 10>=10-->
+        <!-- <=less than equal 5<=5 -->
+<!-- Logical operator-->
+ <!-- and operator && both must be there 5>3&&10>5-->
+  <!-- or operator || 5>8||10>5 -->
+   <!-- not operator !(5>8)-->
+<!-- if (condition){use} -->
+ <!-- if (condition){
+  if true run the code}else{if false run this}-->
